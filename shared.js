@@ -304,3 +304,66 @@
                 });
             }
         })();
+
+// ===== Yeni tema: koyu/açık, açılış ekranı, altıgen geçiş =====
+(function yeniTema() {
+    const kok = document.documentElement;
+    const oku = (d, k) => { try { return window[d].getItem(k); } catch (e) { return null; } };
+    const yaz = (d, k, v) => { try { window[d].setItem(k, v); } catch (e) {} };
+    const sade = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (oku('localStorage', 'ergun-tema') === 'acik') kok.dataset.tema = 'acik';
+
+    // p: 0 → 0.5 ekran kapanır, 0.5 → 1 açılır. bas/bit ile yarısı oynatılır.
+    function altigen(bas, bit, sonra) {
+        if (sade) return sonra && sonra();
+        const c = document.createElement('canvas'); c.id = 'altigen';
+        const W = c.width = innerWidth, H = c.height = innerHeight, R = 36, w = R * 1.732, h = [];
+        document.body.appendChild(c);
+        for (let r = 0, y = 0; y < H + R; r++, y += R * 1.5)
+            for (let x = (r % 2) * w / 2; x < W + w; x += w) h.push([x, y, x / W * .6 + Math.random() * .4]);
+        const g = c.getContext('2d');
+        g.fillStyle = getComputedStyle(kok).getPropertyValue('--accent-blue');
+        let t0;
+        requestAnimationFrame(function adim(t) {
+            t0 = t0 || t;
+            const p = Math.min(bit, bas + (t - t0) / 520);
+            g.clearRect(0, 0, W, H);
+            h.forEach(([x, y, d]) => {
+                const q = p <= .5 ? p * 4 - d : 1 - ((p - .5) * 4 - d), s = Math.max(0, Math.min(1, q)) * (R + 1);
+                if (!s) return;
+                g.beginPath();
+                for (let k = 0; k < 6; k++) { const a = Math.PI / 3 * k + Math.PI / 6; g.lineTo(x + s * Math.cos(a), y + s * Math.sin(a)); }
+                g.fill();
+            });
+            if (p < bit) return requestAnimationFrame(adim);
+            if (sonra) sonra();
+            if (bit === 1) c.remove();
+        });
+    }
+
+    document.addEventListener('click', (e) => {
+        const a = e.target.closest('a[href]');
+        if (!a || e.defaultPrevented || a.target || a.hasAttribute('download') || !/^[\w-]+\.html$/.test(a.getAttribute('href'))) return;
+        e.preventDefault();
+        altigen(0, .5, () => { yaz('sessionStorage', 'ergun-gecis', '1'); location.href = a.href; });
+    });
+    addEventListener('pageshow', (e) => { if (e.persisted) document.getElementById('altigen')?.remove(); });
+
+    const basla = () => {
+        if (oku('sessionStorage', 'ergun-gecis')) { yaz('sessionStorage', 'ergun-gecis', ''); altigen(.5, 1); }
+        if (!oku('sessionStorage', 'ergun-acildi')) {
+            yaz('sessionStorage', 'ergun-acildi', '1');
+            const s = document.createElement('div'); s.id = 'acilis'; s.innerHTML = 'Çetinkaya<div><i></i></div>';
+            document.body.appendChild(s);
+            setTimeout(() => { s.style.opacity = 0; setTimeout(() => s.remove(), 300); }, 1300);
+        }
+        const b = document.createElement('button'); b.id = 'tema-btn'; b.textContent = 'Tema';
+        b.onclick = () => {
+            const acik = kok.dataset.tema !== 'acik';
+            if (acik) kok.dataset.tema = 'acik'; else delete kok.dataset.tema;
+            yaz('localStorage', 'ergun-tema', acik ? 'acik' : 'koyu');
+        };
+        document.body.appendChild(b);
+    };
+    if (document.body) basla(); else addEventListener('DOMContentLoaded', basla);
+})();

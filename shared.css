@@ -639,3 +639,17 @@
             }
         }
     
+/* ===== Yeni tema ===== */
+:root{--bg-color:#202328;--surface-color:#272a31;--surface-hover:#31353d;--border-color:#414650;--text-main:#f1f2f4;--text-muted:#a3a9b3;--accent-blue:#ff3b45;color-scheme:dark}
+:root[data-tema="acik"]{--bg-color:#fff;--surface-color:#eef7ff;--surface-hover:#e2f8e9;--border-color:#b9d9f2;--text-main:#10222e;--text-muted:#4d6676;--accent-blue:#1479d1;--accent-green:#168a4a;--accent-gold:#8a6500;color-scheme:light}
+body{font-size:14px}
+.nav-card,.btn-action{border-radius:0!important;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);transition:transform .08s}
+.nav-card{border-left:4px solid var(--accent-blue)!important}
+.nav-card:active,.btn-action:active{transform:scale(.96)}
+.badge-time{border-radius:0;background:transparent;border-color:var(--accent-blue)}
+#tema-btn{position:fixed;right:12px;bottom:12px;z-index:500;padding:10px 14px;background:var(--accent-blue);color:#fff;border:0;font-weight:700}
+#acilis{position:fixed;inset:0;z-index:10000;background:var(--bg-color);display:grid;place-content:center;text-align:center;font-size:32px;font-weight:700;letter-spacing:.14em;transition:opacity .3s}
+#acilis div{height:4px;margin-top:10px;background:#1479d1}
+#acilis i{display:block;height:100%;width:0;background:#8ce6a6;animation:dol 1.2s forwards}
+@keyframes dol{to{width:100%}}
+#altigen{position:fixed;inset:0;width:100%;height:100%;z-index:9999;pointer-events:none}
