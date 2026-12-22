@@ -3,7 +3,7 @@
 // tüm sayfaları önbelleğe alır. Not: veri kaydı zaten localStorage üzerinden çalışıyor,
 // bu dosya sadece sayfaların kendisini (html/css/js) çevrimdışı erişilebilir kılar.
 
-const CACHE_NAME = 'ergun-panel-v7';
+const CACHE_NAME = 'ergun-panel-v8';
 const FILES_TO_CACHE = [
     "./arac.css",
     "./arac.html",
@@ -98,7 +98,7 @@ const FILES_TO_CACHE = [
 
 self.addEventListener('install', (event) => {
     event.waitUntil(
-        caches.open(CACHE_NAME).then((cache) => cache.addAll(FILES_TO_CACHE))
+        caches.open(CACHE_NAME).then((cache) => cache.addAll(FILES_TO_CACHE.map((u) => new Request(u, { cache: 'reload' }))))
     );
     self.skipWaiting();
 });
