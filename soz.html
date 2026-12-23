@@ -7,15 +7,11 @@ main button,main select,main input,main textarea{font:inherit;padding:10px;borde
 main input[type=text],main textarea{width:100%;box-sizing:border-box;margin:6px 0}
 .sira{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;align-items:center}
 .soz{display:flex;gap:8px;align-items:center;border-bottom:1px solid var(--border-color);padding:8px 0}
-.soz span{flex:1;overflow-wrap:anywhere}.gizli span{filter:blur(6px)}.soz.okunan{border-left:4px solid var(--accent-blue);padding-left:8px}
-</style></head><body><main>
+.soz span{flex:1;overflow-wrap:anywhere}.gizli span{filter:blur(6px)}</style></head><body><main>
 <a href="index.html">← Panel</a><h2>🗣️ Söz Ezber</h2>
 <div class="sira"><select id="set" aria-label="Liste"></select><button id="yeni">Yeni liste</button></div>
 <textarea id="metin" rows="4" placeholder="Bir söz yaz ya da topluca yapıştır: her satıra bir söz"></textarea><button id="ekle">Ekle</button>
-<div class="sira"><button id="oynat">▶ Sırayla oku</button><button id="dur">■ Dur</button>
-<label>Tekrar <select id="tekrar"><option>1</option><option>3</option><option>5</option><option>10</option></select></label>
-<label>Hız <select id="hiz"><option value="0.7">yavaş</option><option value="1" selected>normal</option><option value="1.3">hızlı</option></select></label>
-<button id="gizle">Yazıları gizle</button><label><input type="checkbox" id="kalan"> yalnız ezberlemediklerim</label></div>
+<div class="sira"><button id="gizle">Yazıları gizle</button><label><input type="checkbox" id="kalan"> yalnız ezberlemediklerim</label></div>
 <p id="durum"></p><div id="liste"></div>
 </main>
 <script src="shared.js"></script>
@@ -23,7 +19,7 @@ main input[type=text],main textarea{width:100%;box-sizing:border-box;margin:6px 
 (function(){
 const $=id=>document.getElementById(id), KEY='app-full-data';
 function oku(){let s={};const r=localStorage.getItem(KEY);if(r)s=JSON.parse(r);if(!Array.isArray(s.sozSetleri)||!s.sozSetleri.length)s.sozSetleri=[{ad:'Manav',sozler:[]}];return s}
-let secili=0, tur=0;
+let secili=0;
 function degistir(f){try{const s=oku();f(s.sozSetleri);localStorage.setItem(KEY,JSON.stringify(s))}catch(e){alert('Kaydedilemedi. Yeni bir şey girmeden yedek al.')}ciz()}
 const goster=()=>oku().sozSetleri[secili].sozler.map((x,i)=>({x,i})).filter(o=>!$('kalan').checked||!o.x.ezber);
 function dugme(t,ad,f){const b=document.createElement('button');b.textContent=t;b.setAttribute('aria-label',ad);b.onclick=f;return b}
@@ -34,33 +30,19 @@ function ciz(){
  $('liste').replaceChildren(...goster().map(({x,i})=>{
   const d=document.createElement('div');d.className='soz';d.id='s'+i;
   const m=document.createElement('span');m.textContent=(i+1)+'. '+x.t;
-  d.append(m,dugme('🔊','Oku',()=>basla([{x,i}])),dugme(x.ezber?'✅':'⬜','Ezberledim',()=>degistir(a=>a[secili].sozler[i].ezber=!x.ezber)),
-   dugme('✕','Sil',()=>{if(confirm('Bu söz silinsin mi?')){dur();degistir(a=>a[secili].sozler.splice(i,1))}}));
+  d.append(m,dugme(x.ezber?'✅':'⬜','Ezberledim',()=>degistir(a=>a[secili].sozler[i].ezber=!x.ezber)),
+   dugme('✕','Sil',()=>{if(confirm('Bu söz silinsin mi?')){degistir(a=>a[secili].sozler.splice(i,1))}}));
   return d}));
-}
-function dur(){tur++;if(window.speechSynthesis)speechSynthesis.cancel();document.querySelectorAll('.okunan').forEach(e=>e.classList.remove('okunan'))}
-function basla(liste){
- if(!window.speechSynthesis){alert('Bu tarayıcı sesli okuyamıyor. Chrome’da aç.');return}
- dur();const benim=tur,kez=liste.length===1?1:+$('tekrar').value;let n=0;
- (function sonraki(){
-  if(benim!==tur||n>=liste.length*kez){return}
-  const o=liste[Math.floor(n/kez)];n++;
-  document.querySelectorAll('.okunan').forEach(e=>e.classList.remove('okunan'));
-  const d=$('s'+o.i);if(d){d.classList.add('okunan');d.scrollIntoView({block:'center'})}
-  const u=new SpeechSynthesisUtterance(o.x.t);u.lang='tr-TR';u.rate=+$('hiz').value;
-  u.onend=()=>setTimeout(sonraki,700);speechSynthesis.speak(u);
- })();
 }
 $('ekle').onclick=()=>{
  const yeni=$('metin').value.split('\n').map(x=>x.replace(/^\s*\d{1,3}(\.\d{3})*\s*[.):]+\s*/,'').trim()).filter(Boolean);
- if(!yeni.length)return;dur();degistir(a=>a[secili].sozler.push(...yeni.map(t=>({t,ezber:false}))));$('metin').value=''};
-$('yeni').onclick=()=>{const ad=(prompt('Liste adı (Giyim, Kıraathane...)')||'').trim();if(!ad)return;dur();degistir(a=>{a.push({ad,sozler:[]});secili=a.length-1})};
-$('set').onchange=()=>{dur();secili=+$('set').value;ciz()};
-$('oynat').onclick=()=>basla(goster());$('dur').onclick=dur;$('kalan').onchange=()=>{dur();ciz()};
+ if(!yeni.length)return;degistir(a=>a[secili].sozler.push(...yeni.map(t=>({t,ezber:false}))));$('metin').value=''};
+$('yeni').onclick=()=>{const ad=(prompt('Liste adı (Giyim, Kıraathane...)')||'').trim();if(!ad)return;degistir(a=>{a.push({ad,sozler:[]});secili=a.length-1})};
+$('set').onchange=()=>{secili=+$('set').value;ciz()};
+$('kalan').onchange=()=>{ciz()};
 $('gizle').onclick=()=>{const g=$('liste').classList.toggle('g');document.querySelectorAll('#gs').forEach(e=>e.remove());
  if(g){const st=document.createElement('style');st.id='gs';st.textContent='#liste .soz span{filter:blur(6px)}';document.head.append(st)}
  $('gizle').textContent=g?'Yazıları göster':'Yazıları gizle'};
-addEventListener('pagehide',dur);
 ciz();
 })();
 </script></body></html>

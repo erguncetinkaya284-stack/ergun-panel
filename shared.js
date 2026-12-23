@@ -322,7 +322,9 @@
         for (let r = 0, y = 0; y < H + R; r++, y += R * 1.5)
             for (let x = (r % 2) * w / 2; x < W + w; x += w) h.push([x, y, x / W * .6 + Math.random() * .4]);
         const g = c.getContext('2d');
-        g.fillStyle = getComputedStyle(kok).getPropertyValue('--accent-blue');
+        const gr = g.createLinearGradient(0, 0, W, H), acik = kok.dataset.tema === 'acik';
+        gr.addColorStop(0, acik ? '#7cc8ff' : '#22e6e0'); gr.addColorStop(1, acik ? '#9fe6b8' : '#a855f7');
+        g.fillStyle = gr;
         let t0;
         requestAnimationFrame(function adim(t) {
             t0 = t0 || t;
