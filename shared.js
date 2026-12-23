@@ -369,3 +369,11 @@
     };
     if (document.body) basla(); else addEventListener('DOMContentLoaded', basla);
 })();
+
+// Üstteki tarayıcı şeridi: açık yeşil
+(function () {
+    const m = document.createElement('meta');
+    m.name = 'theme-color';
+    m.content = '#c8f2d6';
+    document.head.appendChild(m);
+})();
