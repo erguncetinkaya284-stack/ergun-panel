@@ -653,3 +653,11 @@ body{font-size:14px}
 #acilis i{display:block;height:100%;width:0;background:#8ce6a6;animation:dol 1.2s forwards}
 @keyframes dol{to{width:100%}}
 #altigen{position:fixed;inset:0;width:100%;height:100%;z-index:9999;pointer-events:none}
+
+/* ===== Tema düzeltmeleri ===== */
+body,.nav-card,.nav-card-title{color:var(--text-main)}
+.nav-card,.btn-action,.badge-time,.quote-banner,header input,#tema-btn{border-radius:6px!important;clip-path:none!important}
+.quote-banner{color:var(--text-main)!important}
+.badge-time{border-color:var(--border-color)}
+@media (hover:none){.nav-card:hover{border-color:var(--border-color)}}
+#tema-btn.btn-action{position:static;background:var(--surface-hover);color:var(--text-main);border:1px solid var(--border-color);font-weight:400}

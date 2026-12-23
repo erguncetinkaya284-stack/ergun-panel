@@ -363,7 +363,9 @@
             if (acik) kok.dataset.tema = 'acik'; else delete kok.dataset.tema;
             yaz('localStorage', 'ergun-tema', acik ? 'acik' : 'koyu');
         };
-        document.body.appendChild(b);
+        const yan = document.querySelector('header .btn-action');
+        if (yan) { b.className = 'btn-action'; b.textContent = '🌓'; b.setAttribute('aria-label', 'Tema değiştir'); yan.parentElement.appendChild(b); }
+        else document.body.appendChild(b);
     };
     if (document.body) basla(); else addEventListener('DOMContentLoaded', basla);
 })();
