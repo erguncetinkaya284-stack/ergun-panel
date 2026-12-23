@@ -3,6 +3,7 @@
 // Tüm modüllerin sabit tanımı (href, başlık, arama metni, alıntı). Sıra burada
 // varsayılan sırayı belirler; gerçek görüntülenen sıra moduleOrder ile kontrol edilir.
 const MODULES = [
+    { key: 'soz', href: 'soz.html', title: '🗣️ Söz Ezber', search: '🗣️ söz ezber manav', quote: '“Tatlı söz müşteri getirir.”' },
     { key: 'ibadet', href: 'ibadet.html', title: '🕌 İbadet Takibi', search: '🕌 i̇badet takibi', quote: '“Her secde, huzura atılan bir adımdır.”' },
     { key: 'gunluk', href: 'gunluk.html', title: '⏰🔥 Günlük Program & Alışkanlık Takibi', search: '⏰🔥 günlük program & alışkanlık takibi', quote: '“Küçük alışkanlıklar, büyük hayatları inşa eder.”' },
     { key: 'fitness', href: 'fitness.html', title: '💪 Fitness & Spor Takibi', search: '💪 fitness spor takibi', quote: '“Bugün ter dök, yarın gururlan.”' },

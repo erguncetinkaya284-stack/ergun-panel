@@ -3,7 +3,7 @@
 // tüm sayfaları önbelleğe alır. Not: veri kaydı zaten localStorage üzerinden çalışıyor,
 // bu dosya sadece sayfaların kendisini (html/css/js) çevrimdışı erişilebilir kılar.
 
-const CACHE_NAME = 'ergun-panel-v10';
+const CACHE_NAME = 'ergun-panel-v12';
 const FILES_TO_CACHE = [
     "./arac.css",
     "./arac.html",
@@ -59,6 +59,8 @@ const FILES_TO_CACHE = [
     "./oyun.css",
     "./oyun.html",
     "./oyun.js",
+    "./program.js",
+    "./soz.html",
     "./sabah.css",
     "./sabah.html",
     "./sabah.js",
